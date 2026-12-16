@@ -131,6 +131,8 @@
     .engagement-welcome { width: min(100%, 520px); margin: 5px auto 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
     body.lang-en .engagement-names { font-family: var(--font-title); }
     body.lang-en .engagement-welcome { font-family: var(--font-message); }
+    body:not(.lang-en) .engagement-section .section-heading .legacy-tamil,
+    body:not(.lang-en) .engagement-names .legacy-tamil { font-family: var(--font-title); }
     .engagement-thoranam { position: absolute; z-index: 0; top: 0; left: 0; display: block; width: 100%; height: auto; pointer-events: none; }
     .engagement-section > :not(.engagement-thoranam) { position: relative; z-index: 1; }
     .engagement-section .section-kicker { line-height: 1.35; }
