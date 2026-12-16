@@ -1,9 +1,14 @@
 (() => {
       const translations = {
         ta: {
-          eyebrow: 'இரு குடும்பங்களின் அன்புடன்', title: 'நம் திருமணம்', name1: 'மோனிகா', name2: 'செந்தமிழன்',
+          eyebrow: 'இரு குடும்பங்களின் அன்புடன்', title: 'நம் திருமணம்', name1: 'செந்தமிழன்', name2: 'மோனிகா',
           intro: 'எங்கள் வாழ்வின் இனிய தொடக்க விழாவில் தங்களையும் குடும்பத்தினரையும் அன்புடன் வரவேற்கிறோம்.',
           heroDate: '17 & 18 மார்ச் 2027 · புதுச்சேரி',
+          engagementKicker: 'மங்கல நிகழ்வு', engagementTitle: 'நிச்சயதார்த்த விழா',
+          engagementDateLabel: 'தேதி', engagementDate: '20 ஜனவரி 2027',
+          engagementTimeLabel: 'நேரம்', engagementTime: 'காலை 10:00 – மதியம் 12:00',
+          engagementVenueLabel: 'மண்டபம்', engagementVenue: 'ஸ்ரீ ரங்கநாயகி மஹால்',
+          engagementLocation: 'நிகழ்விடத்தைப் பார்க்க',
           bigDay: 'இனிய நாள் நெருங்குகிறது', countTitle: 'இனிதே தொடங்கும் இல்லறப் பயணம்',
           countNote: 'திருமண நாள் · 18 மார்ச் 2027 · காலை 9:00 மணி (IST)',
           days: 'நாட்கள்', hours: 'மணி', minutes: 'நிமிடங்கள்', seconds: 'விநாடிகள்',
@@ -25,9 +30,14 @@
           finished: 'திருமணக் கொண்டாட்டம் இனிதே தொடங்கிவிட்டது!'
         },
         en: {
-          eyebrow: 'Together with our families', title: 'Our Wedding', name1: 'Monika', name2: 'Senthamizhan',
+          eyebrow: 'Together with our families', title: 'Our Wedding', name1: 'Senthamizhan', name2: 'Monika',
           intro: 'With joyful hearts, we invite you and your family to celebrate the beginning of our forever.',
           heroDate: '17 & 18 March 2027 · Puducherry',
+          engagementKicker: 'Engagement celebration', engagementTitle: 'Engagement Ceremony',
+          engagementDateLabel: 'Date', engagementDate: '20 January 2027',
+          engagementTimeLabel: 'Time', engagementTime: '10:00 AM – 12:00 PM',
+          engagementVenueLabel: 'Venue', engagementVenue: 'Sri Ranganayagi Mahal',
+          engagementLocation: 'View engagement venue',
           bigDay: 'The special day is getting closer', countTitle: 'Counting down to forever',
           countNote: 'Wedding day · 18 March 2027 · 9:00 AM (IST)',
           days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds',
@@ -53,7 +63,7 @@
       const languageButtons = document.querySelectorAll('[data-language]');
       const baminiTargets = new Set([
         document.getElementById('page-title'),
-        ...document.querySelectorAll('.couple-names [data-i18n], .hero-copy, .countdown-note, .countdown-section h2, .events .section-heading, .venue .section-heading, .event-card h3, .event-date, .event-time, .venue-name, .venue-address, footer')
+        ...document.querySelectorAll('.couple-names [data-i18n], .hero-copy, .countdown-note, .countdown-section h2, .engagement-section .section-heading, .engagement-date, .engagement-time, .engagement-venue, .events .section-heading, .venue .section-heading, .event-card h3, .event-date, .event-time, .venue-name, .venue-address, footer')
       ]);
       baminiTargets.delete(null);
 
@@ -104,7 +114,7 @@
         currentLanguage = language;
         document.documentElement.lang = language;
         document.body.classList.toggle('lang-en', language === 'en');
-        document.title = language === 'ta' ? 'மோனிகா & செந்தமிழன் | 17–18 மார்ச் 2027' : 'Monika & Senthamizhan | 17–18 March 2027';
+        document.title = language === 'ta' ? 'செந்தமிழன் & மோனிகா | 17–18 மார்ச் 2027' : 'Senthamizhan & Monika | 17–18 March 2027';
         renderTexts();
         languageButtons.forEach((button) => {
           button.setAttribute('aria-pressed', String(button.dataset.language === language));

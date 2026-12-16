@@ -1,6 +1,6 @@
 # Wedding Design Notes: Murugan Theme and Jathagam Inspiration
 
-**Couple:** மோனிகா & செந்தமிழன் (Monika & Senthamizhan)
+**Couple:** செந்தமிழன் & மோனிகா (Senthamizhan & Monika)
 **Wedding:** 17 & 18 March 2027, Puducherry
 
 > These are traditional symbolic associations used as design inspiration only.
