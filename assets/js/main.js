@@ -4,7 +4,8 @@
           eyebrow: 'இரு குடும்பங்களின் அன்புடன்', title: 'நம் திருமணம்', name1: 'செந்தமிழன்', name2: 'மோனிகா',
           intro: 'எங்கள் வாழ்வின் இனிய தொடக்க விழாவில் தங்களையும் குடும்பத்தினரையும் அன்புடன் வரவேற்கிறோம்.',
           heroDate: '17 & 18 மார்ச் 2027 · புதுச்சேரி',
-          engagementKicker: 'மங்கல நிகழ்வு', engagementTitle: 'நிச்சயதார்த்த விழா',
+          engagementKicker: 'இரு குடும்பங்களின் அன்புடன்', engagementTitle: 'நிச்சயதார்த்த விழா',
+          engagementWelcome: 'எங்கள் நிச்சயதார்த்த விழாவில் தங்களையும் குடும்பத்தினரையும் அன்புடன் வரவேற்கிறோம்.',
           engagementDateLabel: 'தேதி', engagementDate: '20 ஜனவரி 2027',
           engagementTimeLabel: 'நேரம்', engagementTime: 'காலை 10:00 – மதியம் 12:00',
           engagementVenueLabel: 'மண்டபம்', engagementVenue: 'ஸ்ரீ ரங்கநாயகி மஹால்',
@@ -33,7 +34,8 @@
           eyebrow: 'Together with our families', title: 'Our Wedding', name1: 'Senthamizhan', name2: 'Monika',
           intro: 'With joyful hearts, we invite you and your family to celebrate the beginning of our forever.',
           heroDate: '17 & 18 March 2027 · Puducherry',
-          engagementKicker: 'Engagement celebration', engagementTitle: 'Engagement Ceremony',
+          engagementKicker: 'Together with our families', engagementTitle: 'Engagement Ceremony',
+          engagementWelcome: 'With joyful hearts, we invite you and your family to celebrate our engagement.',
           engagementDateLabel: 'Date', engagementDate: '20 January 2027',
           engagementTimeLabel: 'Time', engagementTime: '10:00 AM – 12:00 PM',
           engagementVenueLabel: 'Venue', engagementVenue: 'Sri Ranganayagi Mahal',
@@ -63,14 +65,49 @@
       const languageButtons = document.querySelectorAll('[data-language]');
       const baminiTargets = new Set([
         document.getElementById('page-title'),
-        ...document.querySelectorAll('.couple-names [data-i18n], .hero-copy, .countdown-note, .countdown-section h2, .engagement-section .section-heading, .engagement-date, .engagement-time, .engagement-venue, .events .section-heading, .venue .section-heading, .event-card h3, .event-date, .event-time, .venue-name, .venue-address, footer')
+        ...document.querySelectorAll('.couple-names [data-i18n], .engagement-names [data-i18n], .hero-copy, .engagement-welcome, .countdown-note, .countdown-section h2, .engagement-section .section-heading, .engagement-date, .engagement-time, .engagement-venue, .events .section-heading, .venue .section-heading, .event-card h3, .event-date, .event-time, .venue-name, .venue-address, footer')
       ]);
       baminiTargets.delete(null);
 
       const weddingTime = new Date('2027-03-18T09:00:00+05:30').getTime();
+      const engagementPageEnd = new Date('2027-01-21T00:00:00+05:30').getTime();
+      const PREVIEW_BOTH_PAGES = false; // Set true during development to show both invitations.
       let currentLanguage = 'ta';
       let baminiReady = false;   // stays false until both Bamini fonts have really loaded
       let finishedShown = Date.now() >= weddingTime;
+      let pageMode = 'wedding';
+
+      function setPageMode() {
+        if (PREVIEW_BOTH_PAGES) {
+          pageMode = 'both';
+          document.body.classList.remove('engagement-page-active', 'wedding-page-active');
+        } else if (Date.now() < engagementPageEnd) {
+          pageMode = 'engagement';
+          document.body.classList.add('engagement-page-active');
+          document.body.classList.remove('wedding-page-active');
+        } else {
+          pageMode = 'wedding';
+          document.body.classList.add('wedding-page-active');
+          document.body.classList.remove('engagement-page-active');
+        }
+        const titles = {
+          ta: {
+            engagement: 'செந்தமிழன் & மோனிகா | நிச்சயதார்த்தம்',
+            wedding: 'செந்தமிழன் & மோனிகா | 17–18 மார்ச் 2027',
+            both: 'செந்தமிழன் & மோனிகா | நிச்சயதார்த்தம் & திருமணம்'
+          },
+          en: {
+            engagement: 'Senthamizhan & Monika | Engagement',
+            wedding: 'Senthamizhan & Monika | 17–18 March 2027',
+            both: 'Senthamizhan & Monika | Engagement & Wedding'
+          }
+        };
+        document.title = titles[currentLanguage][pageMode];
+      }
+      setPageMode();
+      if (!PREVIEW_BOTH_PAGES && Date.now() < engagementPageEnd) {
+        window.setTimeout(setPageMode, engagementPageEnd - Date.now());
+      }
 
       // Bamini maps Latin letters to Tamil glyphs, so Latin words (IST, ECR) are kept out of it.
       // Screen readers get the real Unicode text; the Bamini text is visual only (aria-hidden).
@@ -114,7 +151,7 @@
         currentLanguage = language;
         document.documentElement.lang = language;
         document.body.classList.toggle('lang-en', language === 'en');
-        document.title = language === 'ta' ? 'செந்தமிழன் & மோனிகா | 17–18 மார்ச் 2027' : 'Senthamizhan & Monika | 17–18 March 2027';
+        setPageMode();
         renderTexts();
         languageButtons.forEach((button) => {
           button.setAttribute('aria-pressed', String(button.dataset.language === language));

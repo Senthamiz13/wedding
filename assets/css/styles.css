@@ -127,6 +127,10 @@
     .motif-line { width: clamp(22px, 8vw, 90px); height: 1px; background: linear-gradient(90deg, transparent, var(--accent)); }
     .motif-line:last-child { transform: scaleX(-1); }
     .engagement-section { position: relative; isolation: isolate; overflow: hidden; margin: 10px 12px; padding: clamp(128px, 34vw, 260px) 18px 10px; border: 6px double var(--line); background: radial-gradient(ellipse at 50% 0%, rgba(227,167,47,.13), transparent 54%), linear-gradient(180deg, var(--paper), #f4e8d6); box-shadow: inset 0 0 0 5px rgba(217,181,107,.12), 0 6px 18px rgba(83,48,25,.1); text-align: center; }
+    .engagement-names { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 8px; margin: 6px 0 0; font-size: clamp(30px, 7vw, 48px); line-height: 1.2; }
+    .engagement-welcome { width: min(100%, 520px); margin: 5px auto 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    body.lang-en .engagement-names { font-family: var(--font-title); }
+    body.lang-en .engagement-welcome { font-family: var(--font-message); }
     .engagement-thoranam { position: absolute; z-index: 0; top: 0; left: 0; display: block; width: 100%; height: auto; pointer-events: none; }
     .engagement-section > :not(.engagement-thoranam) { position: relative; z-index: 1; }
     .engagement-section .section-kicker { line-height: 1.35; }
@@ -151,6 +155,9 @@
     .engagement-art-stage::before { position: absolute; z-index: -1; right: 0; bottom: 0; left: 0; height: clamp(62px, 19vw, 92px); border-top: 2px solid rgba(217,181,107,.75); background: linear-gradient(180deg, rgba(255,249,237,.24), rgba(198,158,99,.28) 32%, rgba(150,103,60,.2)), repeating-linear-gradient(90deg, transparent 0 72px, rgba(255,246,221,.24) 73px, transparent 75px), repeating-linear-gradient(0deg, rgba(106,70,40,.06) 0 1px, transparent 1px 25px); content: ""; }
     .engagement-lamps { position: absolute; z-index: 0; right: 0; bottom: 0; left: 0; display: block; width: 100%; height: auto; pointer-events: none; }
     .engagement-couple { position: relative; z-index: 1; display: block; width: min(70%, 270px); height: auto; margin: 0 auto; }
+    .wedding-page { display: contents; }
+    body.engagement-page-active .wedding-page,
+    body.wedding-page-active .engagement-page { display: none; }
     .countdown-section { position: relative; isolation: isolate; overflow: hidden; padding: 42px 20px 0; text-align: center; border-block: 1px solid rgba(177,138,50,.22); background-image: radial-gradient(circle at 10px 10px, rgba(177,138,50,.18) 1px, transparent 1.5px); background-size: 20px 20px; }
     .countdown-section > :not(.section-instruments) { position: relative; z-index: 1; }
     .countdown-section::before { position: absolute; inset: 0; background: rgba(248,245,236,.91); content: ""; }
