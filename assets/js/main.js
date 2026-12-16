@@ -71,7 +71,7 @@
 
       const weddingTime = new Date('2027-03-18T09:00:00+05:30').getTime();
       const engagementPageEnd = new Date('2027-01-21T00:00:00+05:30').getTime();
-      const PREVIEW_BOTH_PAGES = false; // Set true during development to show both invitations.
+      const PREVIEW_BOTH_PAGES = true; // Set true during development to show both invitations.
       let currentLanguage = 'ta';
       let baminiReady = false;   // stays false until both Bamini fonts have really loaded
       let finishedShown = Date.now() >= weddingTime;
@@ -93,13 +93,13 @@
         const titles = {
           ta: {
             engagement: 'செந்தமிழன் & மோனிகா | நிச்சயதார்த்தம்',
-            wedding: 'செந்தமிழன் & மோனிகா | 17–18 மார்ச் 2027',
-            both: 'செந்தமிழன் & மோனிகா | நிச்சயதார்த்தம் & திருமணம்'
+            wedding: 'செந்தமிழன் & மோனிகா | திருமணம்',
+            both: 'செந்தமிழன் & மோனிகா | அழைப்பிதழ்'
           },
           en: {
             engagement: 'Senthamizhan & Monika | Engagement',
-            wedding: 'Senthamizhan & Monika | 17–18 March 2027',
-            both: 'Senthamizhan & Monika | Engagement & Wedding'
+            wedding: 'Senthamizhan & Monika | Wedding',
+            both: 'Senthamizhan & Monika | Invitation'
           }
         };
         document.title = titles[currentLanguage][pageMode];
