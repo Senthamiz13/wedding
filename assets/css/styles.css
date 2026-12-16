@@ -126,53 +126,60 @@
     .ritual-motifs .motif-garland { fill: rgba(227,167,47,.16); stroke: var(--accent); }
     .motif-line { width: clamp(22px, 8vw, 90px); height: 1px; background: linear-gradient(90deg, transparent, var(--accent)); }
     .motif-line:last-child { transform: scaleX(-1); }
-    .engagement-section { position: relative; isolation: isolate; overflow: hidden; margin: 10px 12px; padding: clamp(92px, 21vw, 122px) 18px 10px; border: 6px double var(--line); background: radial-gradient(ellipse at 50% 0%, rgba(227,167,47,.13), transparent 54%), linear-gradient(180deg, var(--paper), #f4e8d6); box-shadow: inset 0 0 0 5px rgba(217,181,107,.12), 0 6px 18px rgba(83,48,25,.1); text-align: center; }
-    .engagement-thoranam { position: absolute; z-index: -1; top: 0; left: 0; display: block; width: 100%; height: auto; pointer-events: none; }
-    .engagement-divider { display: flex; align-items: center; justify-content: center; gap: 10px; width: min(100%, 320px); margin: 8px auto 4px; color: var(--accent); }
+    .engagement-section { position: relative; isolation: isolate; overflow: hidden; margin: 10px 12px; padding: clamp(128px, 34vw, 260px) 18px 10px; border: 6px double var(--line); background: radial-gradient(ellipse at 50% 0%, rgba(227,167,47,.13), transparent 54%), linear-gradient(180deg, var(--paper), #f4e8d6); box-shadow: inset 0 0 0 5px rgba(217,181,107,.12), 0 6px 18px rgba(83,48,25,.1); text-align: center; }
+    .engagement-thoranam { position: absolute; z-index: 0; top: 0; left: 0; display: block; width: 100%; height: auto; pointer-events: none; }
+    .engagement-section > :not(.engagement-thoranam) { position: relative; z-index: 1; }
+    .engagement-section .section-kicker { line-height: 1.35; }
+    .engagement-section .section-heading { margin-top: 4px; line-height: 1.25; }
+    .engagement-divider { display: flex; align-items: center; justify-content: center; gap: 10px; width: min(100%, 320px); margin: 4px auto 0; color: var(--accent); }
     .engagement-divider .motif-line { flex: 1 1 auto; background: linear-gradient(90deg, transparent, var(--line)); }
     .engagement-divider .motif-line:last-child { transform: none; background: linear-gradient(90deg, var(--line), transparent); }
     .engagement-divider-image { display: block; width: min(68%, 250px); height: auto; flex: 0 1 250px; }
-    .engagement-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 8px 12px; width: min(100%, 540px); margin: 12px auto 0; }
+    .engagement-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 8px 12px; width: min(100%, 540px); margin: 6px auto 0; }
     .engagement-detail { min-width: 0; padding: 0 8px; }
     .engagement-detail-label { display: block; color: var(--teal); font: 600 11px/1.5 var(--sans); letter-spacing: .06em; }
     .engagement-detail:last-child { grid-column: 1 / -1; }
-    .engagement-date, .engagement-time, .engagement-venue { margin: 5px 0 0; color: var(--ink); font-size: 18px; line-height: 1.7; }
+    .engagement-date, .engagement-time, .engagement-venue { margin: 3px 0 0; color: var(--ink); font-size: 18px; line-height: 1.55; }
     .engagement-date { font-size: clamp(20px, 4vw, 25px); }
     .engagement-time, .engagement-venue { font-family: var(--sans); font-size: 15px; }
     body.lang-en .engagement-section .section-heading,
     body.lang-en .engagement-date { font-family: var(--font-title); }
     body.lang-en .engagement-time,
     body.lang-en .engagement-venue { font-family: var(--font-message); }
-    .engagement-location { margin-top: 18px; }
+    .engagement-location { margin-top: 12px; }
     .engagement-art-stage { position: relative; isolation: isolate; width: min(100%, 340px); margin: 8px auto 0; }
     .engagement-art-stage::before { position: absolute; z-index: -1; right: 0; bottom: 0; left: 0; height: clamp(62px, 19vw, 92px); border-top: 2px solid rgba(217,181,107,.75); background: linear-gradient(180deg, rgba(255,249,237,.24), rgba(198,158,99,.28) 32%, rgba(150,103,60,.2)), repeating-linear-gradient(90deg, transparent 0 72px, rgba(255,246,221,.24) 73px, transparent 75px), repeating-linear-gradient(0deg, rgba(106,70,40,.06) 0 1px, transparent 1px 25px); content: ""; }
     .engagement-lamps { position: absolute; z-index: 0; right: 0; bottom: 0; left: 0; display: block; width: 100%; height: auto; pointer-events: none; }
     .engagement-couple { position: relative; z-index: 1; display: block; width: min(70%, 270px); height: auto; margin: 0 auto; }
-    .countdown-section { position: relative; isolation: isolate; overflow: hidden; padding: 58px 20px 100px; text-align: center; border-block: 1px solid rgba(177,138,50,.22); background-image: radial-gradient(circle at 10px 10px, rgba(177,138,50,.18) 1px, transparent 1.5px); background-size: 20px 20px; }
+    .countdown-section { position: relative; isolation: isolate; overflow: hidden; padding: 42px 20px 0; text-align: center; border-block: 1px solid rgba(177,138,50,.22); background-image: radial-gradient(circle at 10px 10px, rgba(177,138,50,.18) 1px, transparent 1.5px); background-size: 20px 20px; }
     .countdown-section > :not(.section-instruments) { position: relative; z-index: 1; }
     .countdown-section::before { position: absolute; inset: 0; background: rgba(248,245,236,.91); content: ""; }
-    .section-instruments { position: absolute; z-index: 0; bottom: 0; width: min(40%, 220px); height: auto; opacity: .52; pointer-events: none; mask-image: linear-gradient(0deg, #000 48%, transparent 100%); }
-    .countdown-instruments { right: -8px; }
+    .section-instruments { position: absolute; z-index: 0; bottom: 0; width: min(40%, 220px); height: auto; pointer-events: none;}
+    .countdown-decorations { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; width: min(100%, 620px); margin: 12px auto 0; }
+    .countdown-decoration { display: block; width: min(25.2%, 140px); height: auto; flex: 0 1 140px; }
+    .countdown-instruments { transform: scaleX(-1); }
     .countdown-section h2, .section-heading { margin: 12px 0 0; font-size: clamp(27px, 5.5vw, 42px); font-weight: 500; line-height: 1.5; }
-    .countdown-note { margin: 12px 0 0; color: var(--muted); font: 15px/1.9 var(--sans); }
-    .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: min(100%, 620px); margin: 30px auto 0; }
+    .countdown-note { margin: 8px 0 0; color: var(--muted); font: 15px/1.75 var(--sans); }
+    .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: min(100%, 620px); margin: 18px auto 0; }
     .time-unit { padding: 22px 8px 18px; border: 1px solid var(--line); background: rgba(255,253,248,.58); }
     .time-value { display: block; font: 500 clamp(30px, 6vw, 50px)/1.15 var(--sans); font-variant-numeric: tabular-nums; }
     .time-label { display: block; margin-top: 9px; color: var(--muted); font: 600 12px/1.5 var(--sans); }
     .events { position: relative; isolation: isolate; overflow: hidden; padding: 58px 26px 62px; background: var(--paper-deep); text-align: center; }
     .events-flower { position: absolute; z-index: -1; left: -26px; bottom: -95px; width: min(36%, 280px); height: 260px; object-fit: cover; object-position: center 35%; opacity: .13; filter: saturate(.8); mask-image: linear-gradient(0deg, #000, transparent 90%); }
     .events-kolam { position: absolute; z-index: -1; right: -72px; top: 24px; width: min(32%, 290px); opacity: .2; }
+    .events > :not(.events-flower):not(.events-kolam) { position: relative; z-index: 1; }
     .event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: min(100%, 720px); margin: 30px auto 0; }
-    .event-card { position: relative; overflow: hidden; padding: 35px 22px 30px; border: 1px solid #d5cabb; background: rgba(255,253,248,.82); }
-    .event-card::before { position: absolute; inset: 0 0 auto; height: 7px; background: repeating-linear-gradient(90deg, var(--teal) 0 10px, transparent 10px 13px, var(--accent) 13px 16px, transparent 16px 21px); opacity: .7; content: ""; }
-    .event-card::after { position: absolute; right: -16px; bottom: -24px; width: 82px; height: 82px; border: 1px solid rgba(177,138,50,.28); transform: rotate(45deg); content: ""; }
-    .event-number { color: var(--accent); font: 600 13px/1.7 var(--sans); }
-    .event-card h3 { margin: 10px 0 8px; font-size: 27px; font-weight: 500; }
+    .event-card { position: relative; display: flex; flex-direction: column; justify-content: center; overflow: hidden; aspect-ratio: 1.75; padding: 30px 22px; border: 0; background: #f8f0df; box-shadow: none; }
+    .event-card::before { position: absolute; z-index: 0; inset: 0; background: url("../images/decor/event-card-frame.svg") center / 100% 100% no-repeat; content: ""; pointer-events: none; }
+    .event-card::after { content: none; }
+    .event-card > * { position: relative; z-index: 1; }
+    .event-number { margin: 0; color: var(--accent); font: 600 13px/1.7 var(--sans); }
+    .event-card h3 { margin: 7px 0 6px; font-size: 27px; font-weight: 500; }
     .event-date { margin: 0; font: 16px/1.8 var(--sans); }
     .event-time { margin: 8px 0 0; color: var(--muted); font: 15px/1.8 var(--sans); }
     .venue { position: relative; isolation: isolate; overflow: hidden; padding: 64px 22px 110px; text-align: center; }
-    .venue-still-life { position: absolute; z-index: -1; left: -25px; bottom: -10px; width: min(31%, 280px); opacity: .3; mask-image: linear-gradient(90deg, #000 38%, transparent 100%); }
-    .venue-instruments { right: -8px; width: min(42%, 230px); opacity: .36; }
+    .venue-still-life { position: absolute; z-index: -1; left: -25px; bottom: -10px; width: min(31%, 280px); }
+    .venue-instruments { right: -8px; width: min(42%, 230px);}
     .venue::before, .venue::after { position: absolute; top: 70px; width: 42px; height: 42px; border: 1px solid rgba(177,138,50,.46); transform: rotate(45deg); content: ""; }
     .venue::before { left: 8%; }
     .venue::after { right: 8%; }
@@ -229,23 +236,23 @@
       .vel-mark { width: 32px; height: 43px; }
       .hero-copy { max-width: 340px; font-size: 13px; line-height: 1.5; }
       .hero-date { font-size: 12px; }
-      .countdown-section { padding: 46px 4px 50px; }
-      .engagement-section { margin: 8px 6px; padding: clamp(92px, 27vw, 106px) 10px 8px; border-width: 5px; }
-      .engagement-details { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 4px; margin-top: 9px; }
+      .countdown-section { padding: 38px 4px 0; }
+      .engagement-section { margin: 8px 6px; padding: clamp(120px, 34vw, 190px) 10px 8px; border-width: 5px; }
+      .engagement-details { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 4px; margin-top: 5px; }
       .engagement-detail { padding: 0 4px; }
-      .engagement-divider { gap: 6px; margin-top: 4px; margin-bottom: 0; }
+      .engagement-divider { gap: 6px; margin-top: 3px; margin-bottom: 0; }
       .engagement-divider-image { width: min(68%, 210px); flex-basis: 210px; }
       .engagement-date { font-size: 20px; }
       .engagement-time, .engagement-venue { font-size: 14px; }
-      .engagement-location { margin-top: 10px; padding: 9px 14px; }
+      .engagement-location { margin-top: 8px; padding: 9px 14px; }
       .countdown { gap: 7px; }
       .time-unit { padding: 17px 3px 14px; }
       .time-label { font-size: 11px; }
       .event-grid { grid-template-columns: 1fr; max-width: 390px; }
-      .events { padding-inline: 15px; }
+      .events { padding: 58px 15px 62px; }
       .events-flower { left: -70px; width: 52%; opacity: .1; }
       .events-kolam { right: -68px; top: 38px; width: 55%; opacity: .13; }
-      .venue-still-life { left: -70px; width: 45%; opacity: .24; }
+      .venue-still-life { left: -50px; width: 35%; }
       .ritual-motifs { gap: 9px; min-height: 104px; }
       .ritual-motifs svg { width: 34px; height: 34px; }
       .ritual-motifs .motif-kolam { width: 30px; height: 30px; }
