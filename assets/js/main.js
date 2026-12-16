@@ -71,7 +71,7 @@
 
       const weddingTime = new Date('2027-03-18T09:00:00+05:30').getTime();
       const engagementPageEnd = new Date('2027-01-21T00:00:00+05:30').getTime();
-      const PREVIEW_BOTH_PAGES = true; // Set true during development to show both invitations.
+      const PREVIEW_BOTH_PAGES = false; // Set true during development to show both invitations.
       let currentLanguage = 'ta';
       let baminiReady = false;   // stays false until both Bamini fonts have really loaded
       let finishedShown = Date.now() >= weddingTime;
