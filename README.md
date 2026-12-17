@@ -11,7 +11,8 @@ A responsive, bilingual Tamil and English wedding invitation website for a celeb
 │   ├── css/
 │   │   └── styles.css      # Layout, typography, responsive styles, and motion
 │   ├── fonts/
-│   │   └── tamil/          # Local Bamini Tamil font files
+│   │   ├── english/        # Local display fonts used in English mode
+│   │   └── tamil/          # Bamini 70 and 71 used in Tamil mode
 │   ├── images/
 │   │   ├── hero/           # Hero and banner imagery
 │   │   └── details/        # Gallery, venue, and decorative imagery
@@ -31,7 +32,7 @@ A responsive, bilingual Tamil and English wedding invitation website for a celeb
 - Event details and Google Maps/Waze directions are included.
 - Responsive layout, keyboard focus styles, and reduced-motion support.
 
-Tamil fonts are served locally from `assets/fonts/tamil/`, so they do not require an external font service.
+Fonts are served locally, so they do not require an external font service. The page preloads only the two Bamini fonts used for Tamil display; English display fonts load when their styles are used.
 
 ## Preview locally
 

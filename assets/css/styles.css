@@ -435,6 +435,8 @@ body.lang-en .married-title { font-family: var(--font-title); font-size: var(--t
 body.lang-en .couple-names,
 body.lang-en .engagement-names,
 body.lang-en .married-page .couple-names { font-family: 'Tangerine', cursive; font-size: var(--type-names); font-weight: 700; line-height: 1.2; }
+body.lang-en .eyebrow,
+body.lang-en .section-kicker { font-family: 'Tangerine', cursive; font-size: 22px; font-weight: 400; line-height: 1.15; letter-spacing: 0; }
 body.lang-en .hero-copy,
 body.lang-en .engagement-welcome,
 body.lang-en .married-intro,
@@ -457,6 +459,8 @@ body:not(.lang-en) .venue-name .legacy-tamil,
 body:not(.lang-en) .married-title .legacy-tamil { font-family: var(--font-title); }
 @media (max-width: 560px) {
   .married-counter .time-label { font-size: 11px; }
+  body.lang-en .eyebrow,
+  body.lang-en .section-kicker { font-size: 19px; }
 }
 
     .desktop-qr-gate { display: none; }

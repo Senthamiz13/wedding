@@ -7,7 +7,7 @@
           engagementKicker: 'இரு குடும்பங்களின் அன்புடன்', engagementTitle: 'நிச்சயதார்த்த விழா',
           engagementWelcome: 'எங்கள் நிச்சயதார்த்த விழாவில் தங்களையும் குடும்பத்தினரையும் அன்புடன் வரவேற்கிறோம்.',
           engagementDateLabel: 'தேதி', engagementDate: '20 ஜனவரி 2027',
-          engagementTimeLabel: 'நேரம்', engagementTime: 'காலை 10:00 – மதியம் 12:00',
+          engagementTimeLabel: 'நேரம்', engagementTime: 'காலை 10:00 – 12:00',
           engagementVenueLabel: 'மண்டபம்', engagementVenue: 'ஸ்ரீ ரங்கநாயகி மஹால்',
           engagementLocation: 'கூகுள் வரைபடத்தில் பார்க்க',
           marriedKicker: 'என்றென்றும் இணைந்து', marriedTitle: 'நம் இல்லறப் பயணம்',
@@ -80,6 +80,24 @@
         ...document.querySelectorAll('.couple-names [data-i18n], .engagement-names [data-i18n], .hero-copy, .hero-date, .eyebrow, .section-kicker, .engagement-welcome, .engagement-detail-label, .married-intro, .married-title, .married-quotes blockquote, .married-gallery figcaption, .countdown-note, .countdown-section h2, .time-label, .engagement-section .section-heading, .engagement-date, .engagement-time, .engagement-venue, .events .section-heading, .venue .section-heading, .event-card h3, .event-number, .event-date, .event-time, .venue-name, .venue-address, footer')
       ]);
       baminiTargets.delete(null);
+
+      const tamilScalableText = document.querySelectorAll('[data-i18n], [data-language], .time-value, .names-join');
+      function scaleTamilText() {
+        tamilScalableText.forEach((element) => element.style.removeProperty('font-size'));
+        if (currentLanguage !== 'ta') return;
+        tamilScalableText.forEach((element) => {
+          const baseSize = Number.parseFloat(window.getComputedStyle(element).fontSize);
+          if (Number.isFinite(baseSize)) element.style.fontSize = `${baseSize * 1.2}px`;
+        });
+      }
+      let tamilScaleFrame = 0;
+      window.addEventListener('resize', () => {
+        if (currentLanguage !== 'ta' || tamilScaleFrame) return;
+        tamilScaleFrame = window.requestAnimationFrame(() => {
+          tamilScaleFrame = 0;
+          scaleTamilText();
+        });
+      });
 
       const weddingTime = new Date('2027-03-18T09:00:00+05:30').getTime();
       const engagementPageEnd = new Date('2027-01-21T00:00:00+05:30').getTime();
@@ -165,6 +183,7 @@
         document.body.classList.toggle('lang-en', language === 'en');
         setPageMode();
         renderTexts();
+        scaleTamilText();
         languageButtons.forEach((button) => {
           button.setAttribute('aria-pressed', String(button.dataset.language === language));
         });
@@ -251,7 +270,7 @@
           return;
         }
         const totalSeconds = Math.floor(remaining / 1000);
-        fields.days.textContent = String(Math.floor(totalSeconds / 86400)).padStart(3, '0');
+        fields.days.textContent = String(Math.floor(totalSeconds / 86400));
         fields.hours.textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, '0');
         fields.minutes.textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
         fields.seconds.textContent = String(totalSeconds % 60).padStart(2, '0');
