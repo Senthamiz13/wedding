@@ -1,6 +1,9 @@
 (() => {
       const translations = {
         ta: {
+          descriptionEngagement: 'எங்கள் நிச்சயதார்த்த விழாவிற்கு அன்புடன் வரவேற்கிறோம்.',
+          descriptionWedding: 'எங்கள் திருமண விழாவிற்கு அன்புடன் வரவேற்கிறோம்.',
+          descriptionMarried: 'எங்கள் இல்லறப் பயணத்தின் நினைவுகளை எங்களுடன் பகிர்ந்துகொள்ளுங்கள்.',
           eyebrow: 'இரு குடும்பங்களின் அன்புடன்', title: 'நம் திருமணம்', name1: 'செந்தமிழன்', name2: 'மோனிகா',
           intro: 'எங்கள் வாழ்வின் இனிய தொடக்க விழாவில் தங்களையும் குடும்பத்தினரையும் அன்புடன் வரவேற்கிறோம்.',
           heroDate: '17 & 18 மார்ச் 2027 · புதுச்சேரி',
@@ -37,6 +40,9 @@
           finished: 'திருமணக் கொண்டாட்டம் இனிதே தொடங்கிவிட்டது!'
         },
         en: {
+          descriptionEngagement: 'You are warmly invited to celebrate our engagement.',
+          descriptionWedding: 'You are warmly invited to celebrate our wedding.',
+          descriptionMarried: 'Join us as we celebrate our life together.',
           eyebrow: 'Together with our families', title: 'Our Wedding', name1: 'Senthamizhan', name2: 'Monika',
           intro: 'With joyful hearts, we invite you and your family to celebrate the beginning of our forever.',
           heroDate: '17 & 18 March 2027 · Puducherry',
@@ -72,6 +78,12 @@
           fontUse: 'Use this font', fontCurrent: 'Current font',
           finished: 'The celebration has begun. Today is the day!'
         }
+      };
+      const pageDescriptions = {
+        engagement: 'descriptionEngagement',
+        wedding: 'descriptionWedding',
+        married: 'descriptionMarried',
+        both: 'descriptionWedding'
       };
 
       const languageButtons = document.querySelectorAll('[data-language]');
@@ -124,6 +136,7 @@
           document.body.classList.add('married-page-active');
         }
         document.title = currentLanguage === 'ta' ? 'செந்தமிழன் & மோனிகா' : 'Senthamizhan & Monika';
+        document.querySelector('meta[name="description"]').setAttribute('content', translations[currentLanguage][pageDescriptions[pageMode]]);
       }
       setPageMode();
       function scheduleNextPageModeChange() {
