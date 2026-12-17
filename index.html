@@ -7,8 +7,8 @@
   <meta name="description" content="எங்கள் நிச்சயதார்த்த விழாவிற்கு அன்புடன் வரவேற்கிறோம்.">
   <title>செந்தமிழன் &amp; மோனிகா</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/decor/favicon-heart.svg">
-  <link rel="preload" href="assets/fonts/tamil/Bamini_Tamil_70.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fonts/tamil/Bamini_Tamil_71.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/tamil/Bamini_Tamil_70.ttf" as="font" type="font/ttf">
+  <link rel="preload" href="assets/fonts/tamil/Bamini_Tamil_71.ttf" as="font" type="font/ttf">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/bamini-converter.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -23,6 +23,9 @@
         <img src="assets/images/qr-site.svg" alt="QR code for senthamiz13.github.io/wedding">
       </a>
       <a class="qr-url" href="https://senthamiz13.github.io/wedding/">senthamiz13.github.io/wedding</a>
+      <div class="qr-actions">
+        <button type="button" class="qr-preview-btn" id="desktop-preview-btn">இங்கேயே பார்க்க · Preview here</button>
+      </div>
     </section>
   </main>
 
@@ -35,8 +38,15 @@
     </header>
 
     <main class="invitation-content">
-      <section class="engagement-section engagement-page" aria-labelledby="engagement-title">
+      <div class="engagement-page">
+      <section class="engagement-section" aria-labelledby="engagement-title">
         <img class="engagement-thoranam" src="assets/images/optimized/toranam-720.png" srcset="assets/images/optimized/toranam-720.png 720w, assets/images/optimized/toranam-1560.png 1560w" sizes="(max-width: 560px) 100vw, 760px" alt="" aria-hidden="true" decoding="async">
+        <svg class="vel-mark" viewBox="0 0 80 112" aria-hidden="true">
+          <path class="vel-rays" d="M40 5v12M17 16l8 9M63 16l-8 9M8 39h13M72 39H59" />
+          <path class="vel-shaft" d="M40 31v72" />
+          <path class="vel-head" d="M40 20c-2 12-13 20-13 31 0 8 5 13 13 16 8-3 13-8 13-16 0-11-11-19-13-31Z" />
+          <path class="vel-detail" d="M40 28v36" />
+        </svg>
         <p class="section-kicker" data-i18n="engagementKicker">இரு குடும்பங்களின் அன்புடன்</p>
         <h1 class="section-heading" id="engagement-title" data-i18n="engagementTitle">நிச்சயதார்த்த விழா</h1>
         <p class="engagement-names couple-names"><span data-i18n="name1">செந்தமிழன்</span><span class="names-join" aria-hidden="true">❦</span><span data-i18n="name2">மோனிகா</span></p>
@@ -49,14 +59,26 @@
         <div class="engagement-details">
           <div class="engagement-detail"><span class="engagement-detail-label" data-i18n="engagementDateLabel">தேதி</span><p class="engagement-date" data-i18n="engagementDate">20 ஜனவரி 2027</p></div>
           <div class="engagement-detail"><span class="engagement-detail-label" data-i18n="engagementTimeLabel">நேரம்</span><p class="engagement-time" data-i18n="engagementTime">காலை 10:00 – 12:00</p></div>
-          <div class="engagement-detail"><span class="engagement-detail-label" data-i18n="engagementVenueLabel">மண்டபம்</span><p class="engagement-venue" data-i18n="engagementVenue">ஸ்ரீ ரங்கநாயகி மஹால்</p></div>
         </div>
-        <a class="link-button primary engagement-location" href="https://maps.app.goo.gl/e89Q6BQZoyhQX9738" target="_blank" rel="noopener noreferrer" data-i18n="engagementLocation">கூகுள் வரைபடத்தில் பார்க்க</a>
         <div class="engagement-art-stage">
           <img class="engagement-lamps" src="assets/images/decor/engagement-lamps-jasmine.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <img class="engagement-couple" src="assets/images/details/engagement-couple-saree-v2.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
         </div>
       </section>
+
+      <section class="venue" aria-labelledby="engagement-venue-title">
+        <img class="venue-still-life" src="assets/images/optimized/ritual-still-life-320.png" srcset="assets/images/optimized/ritual-still-life-320.png 320w, assets/images/optimized/ritual-still-life-640.png 640w" sizes="(max-width: 560px) 45vw, 280px" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <p class="section-kicker" data-i18n="venueKicker">நிகழ்விடம்</p>
+        <h2 class="section-heading" id="engagement-venue-title" data-i18n="venueTitle">உங்கள் வருகையை ஆவலுடன் எதிர்நோக்குகிறோம்</h2>
+        <p class="venue-name" data-i18n="engagementVenue">ஸ்ரீ ரங்கநாயகி மஹால்</p>
+        <p class="venue-address" data-i18n="engagementAddress">எண் 5, தேங்காய்த்திட்டு மெயின் ரோடு, வசந்த நகர், மரப்பாலம், தேங்காய்த்திட்டு, புதுச்சேரி – 605004.</p>
+        <div class="venue-actions">
+          <a class="link-button primary" href="https://maps.app.goo.gl/e89Q6BQZoyhQX9738" target="_blank" rel="noopener noreferrer" data-i18n="engagementLocation">கூகுள் வரைபடத்தில் பார்க்க</a>
+          <a class="link-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Senthamizhan+%26+Monika+Engagement&dates=20270120T043000Z/20270120T063000Z&location=Sri+Ranganayagi+Mahal%2C+5%2C+Thengaithittu+Main+Rd%2C+Vasantha+Nagar%2C+Marapallam%2C+Thengaithittu%2C+Puducherry+605004&details=Engagement+ceremony+of+Senthamizhan+%26+Monika" target="_blank" rel="noopener noreferrer" data-i18n="calendarButton">நாட்காட்டியில் சேர்க்க</a>
+        </div>
+        <img class="section-instruments venue-instruments" src="assets/images/optimized/nadaswaram-thavil-720.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      </section>
+      </div>
 
       <div class="wedding-page">
       <section class="hero" aria-labelledby="page-title">
@@ -131,6 +153,7 @@
         <p class="venue-address" data-i18n="venueAddress">எண் 144, 100 அடி கிழக்கு கடற்கரைச் சாலை (ECR), பாக்கமுடையன்பேட்டை, லாஸ்பேட்டை, புதுச்சேரி – 605008.</p>
         <div class="venue-actions">
           <a class="link-button primary" href="https://maps.app.goo.gl/2HwBt5Rj2BZ3eCuZA" target="_blank" rel="noopener noreferrer" data-i18n="mapButton">கூகுள் வரைபடத்தில் பார்க்க</a>
+          <a class="link-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Senthamizhan+%26+Monika+Wedding&dates=20270318T020000Z/20270318T043000Z&location=Shree+Raja+Rajeswari+Thirumana+Mandabam%2C+144%2C+100+Feet+ECR%2C+Pakkamudayanpet%2C+Lawspet%2C+Puducherry+605008&details=Wedding+ceremony+of+Senthamizhan+%26+Monika" target="_blank" rel="noopener noreferrer" data-i18n="calendarButton">நாட்காட்டியில் சேர்க்க</a>
         </div>
         <img class="section-instruments venue-instruments" src="assets/images/optimized/nadaswaram-thavil-720.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </section>
@@ -142,6 +165,12 @@
         <img class="invitation-frame-bottom" src="assets/images/decor/invitation-frame-bottom.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <div class="married-content hero-content">
           <div class="married-copy-panel">
+            <svg class="vel-mark" viewBox="0 0 80 112" aria-hidden="true">
+              <path class="vel-rays" d="M40 5v12M17 16l8 9M63 16l-8 9M8 39h13M72 39H59" />
+              <path class="vel-shaft" d="M40 31v72" />
+              <path class="vel-head" d="M40 20c-2 12-13 20-13 31 0 8 5 13 13 16 8-3 13-8 13-16 0-11-11-19-13-31Z" />
+              <path class="vel-detail" d="M40 28v36" />
+            </svg>
             <p class="eyebrow" data-i18n="marriedKicker">என்றென்றும் இணைந்து</p>
             <h1 class="married-title" id="married-title" data-i18n="marriedTitle">நம் இல்லறப் பயணம்</h1>
             <p class="couple-names"><span data-i18n="name1">செந்தமிழன்</span><span class="names-join" aria-hidden="true">❦</span><span data-i18n="name2">மோனிகா</span></p>

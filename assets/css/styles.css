@@ -64,17 +64,26 @@
       --font-message: 'Bamini Tamil 71';
       --font-title: 'Bamini Tamil 70';
       --sans: sans-serif;
+      --type-display: clamp(32px, 6.2vw, 48px);
+      --type-names: clamp(42px, 7.6vw, 66px);
+      --type-copy: 17px;
+      --type-meta: 17px;
     }
     body.lang-en {
       --font-content: Georgia, 'Times New Roman', serif;
       --font-message: Georgia, 'Times New Roman', serif;
-      --font-title: 'Tangerine', 'Palatino Linotype', Georgia, serif;
+      --font-title: 'Black Chancery', Baskerville, 'Palatino Linotype', Georgia, serif;
       --sans: Arial, Helvetica, sans-serif;
+      --type-display: clamp(28px, 5.5vw, 42px);
+      --type-names: clamp(38px, 7vw, 58px);
+      --type-copy: 15px;
+      --type-meta: 15px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
+      overflow-x: clip;
       background-color: #a96e4c;
       background-image: radial-gradient(ellipse at 20% 10%, rgba(255,221,173,.38), transparent 42%), radial-gradient(ellipse at 80% 95%, rgba(75,37,22,.34), transparent 45%), repeating-linear-gradient(14deg, rgba(91,48,28,.06) 0 2px, transparent 2px 9px);
       color: var(--ink);
@@ -135,19 +144,21 @@
       font-family: var(--font-content); font-weight: 500; line-height: 1.08; letter-spacing: 0;
       animation: rise .9s .12s ease both;
     }
-    body.lang-en .hero h1 { font: 400 clamp(50px, 8vw, 84px)/.95 var(--font-title), serif; letter-spacing: -.06em; }
+    .hero-content .eyebrow { animation: rise .75s .04s ease both; }
+    .hero-content .couple-names { animation: rise .9s .22s ease both; }
+    .hero-content .hero-copy { animation: rise .9s .32s ease both; }
+    .hero-content .hero-date { animation: rise .9s .4s ease both; }
     .couple-names { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 14px; margin: clamp(3px, calc(.4vw + .3svh), 9px) 0 0; font-size: clamp(42px, 7.2vw, 66px); font-weight: 500; line-height: 1.2; }
-    body.lang-en .hero h1 { font-size: clamp(42px, 6.7vw, 68px); }
-    body.lang-en .couple-names { flex-wrap: nowrap; gap: 0 clamp(5px, 1.2vw, 11px); white-space: nowrap; font-size: clamp(30px, 5.7vw, 52px); }
+    body.lang-en .couple-names { flex-wrap: nowrap; gap: 0 clamp(5px, 1.2vw, 11px); white-space: nowrap; }
     body.lang-en .eyebrow { font-size: 11px; }
     body.lang-en .hero-copy { font-size: 13px; }
     body.lang-en .hero-date { font-size: 12px; }
     .names-join { color: var(--accent); font-size: .55em; line-height: 1; }
-    .vel-mark { display: block; width: 40px; height: 54px; margin: clamp(3px, .8svh, 8px) auto 0; overflow: visible; }
+    .vel-mark { position: relative; display: block; width: 40px; height: 54px; margin: clamp(3px, .8svh, 8px) auto 0; overflow: visible; filter: drop-shadow(0 0 8px rgba(227,167,47,.32)); animation: velHalo 3.8s ease-in-out infinite; }
     .vel-rays, .vel-shaft, .vel-head, .vel-detail { fill: none; stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; }
-    .vel-rays { stroke-width: 1.6; opacity: .9; }
-    .vel-shaft, .vel-detail { stroke-width: 2.2; }
-    .vel-head { fill: rgba(201,162,39,.24); stroke-width: 2.2; }
+    .vel-rays { stroke-width: 1.6; opacity: .9; stroke-dasharray: 24; stroke-dashoffset: 24; animation: velDraw .9s .15s ease forwards; }
+    .vel-shaft, .vel-detail { stroke-width: 2.2; stroke-dasharray: 80; stroke-dashoffset: 80; animation: velDraw 1s .05s ease forwards; }
+    .vel-head { fill: rgba(201,162,39,.24); stroke-width: 2.2; stroke-dasharray: 120; stroke-dashoffset: 120; animation: velDraw 1.1s .2s ease forwards; }
     .ampersand { display: block; margin: 6px 0; color: var(--accent); font-size: 42px; font-style: italic; }
     .hero-copy { max-width: 530px; margin: clamp(5px, calc(.5vw + .5svh), 11px) auto 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
     .hero-date { margin: clamp(8px, calc(.6vw + .7svh), 14px) 0 0; font: 600 14px/1.55 var(--sans); letter-spacing: .04em; }
@@ -165,10 +176,13 @@
     body.lang-en .engagement-welcome { font-family: var(--font-message); }
     body:not(.lang-en) .engagement-section .section-heading .legacy-tamil,
     body:not(.lang-en) .engagement-names .legacy-tamil { font-family: var(--font-title); }
-    .engagement-thoranam { position: absolute; z-index: 0; top: 0; left: 0; display: block; width: 100%; height: auto; pointer-events: none; }
+    .engagement-thoranam { position: absolute; z-index: 0; top: 0; left: 0; display: block; width: 100%; height: auto; pointer-events: none; transform-origin: top center; animation: thoranamSway 7s ease-in-out infinite; }
     .engagement-section > :not(.engagement-thoranam) { position: relative; z-index: 1; }
-    .engagement-section .section-kicker { line-height: 1.35; }
-    .engagement-section .section-heading { margin-top: 4px; line-height: 1.25; }
+    .engagement-section .section-kicker { line-height: 1.35; animation: rise .75s .05s ease both; }
+    .engagement-section .section-heading { margin-top: 4px; line-height: 1.25; animation: rise .85s .14s ease both; }
+    .engagement-section .engagement-names { animation: rise .85s .22s ease both; }
+    .engagement-section .engagement-welcome { animation: rise .85s .3s ease both; }
+    .engagement-section .engagement-details { animation: rise .85s .38s ease both; }
     .engagement-divider { display: flex; align-items: center; justify-content: center; gap: 10px; width: min(100%, 320px); margin: 4px auto 0; color: var(--accent); }
     .engagement-divider .motif-line { flex: 1 1 auto; background: linear-gradient(90deg, transparent, var(--line)); }
     .engagement-divider .motif-line:last-child { transform: none; background: linear-gradient(90deg, var(--line), transparent); }
@@ -176,7 +190,6 @@
     .engagement-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 8px 12px; width: min(100%, 540px); margin: 6px auto 0; }
     .engagement-detail { min-width: 0; padding: 0 8px; }
     .engagement-detail-label { display: block; color: var(--teal); font: 600 11px/1.5 var(--sans); letter-spacing: .06em; }
-    .engagement-detail:last-child { grid-column: 1 / -1; }
     .engagement-date, .engagement-time, .engagement-venue { margin: 3px 0 0; color: var(--ink); font-size: 18px; line-height: 1.55; }
     .engagement-date { font-size: clamp(20px, 4vw, 25px); }
     .engagement-time, .engagement-venue { font-family: var(--sans); font-size: 15px; }
@@ -184,11 +197,12 @@
     body.lang-en .engagement-date { font-family: var(--font-title); }
     body.lang-en .engagement-time,
     body.lang-en .engagement-venue { font-family: var(--font-message); }
-    .engagement-location { margin-top: 12px; }
-    .engagement-art-stage { position: relative; isolation: isolate; width: min(100%, 340px); margin: 8px auto 0; }
+    .engagement-art-stage { position: relative; isolation: isolate; width: min(100%, 340px); margin: 14px auto 0; }
     .engagement-art-stage::before { position: absolute; z-index: -1; right: 0; bottom: 0; left: 0; height: clamp(62px, 19vw, 92px); border-top: 2px solid rgba(217,181,107,.75); background: linear-gradient(180deg, rgba(255,249,237,.24), rgba(198,158,99,.28) 32%, rgba(150,103,60,.2)), repeating-linear-gradient(90deg, transparent 0 72px, rgba(255,246,221,.24) 73px, transparent 75px), repeating-linear-gradient(0deg, rgba(106,70,40,.06) 0 1px, transparent 1px 25px); content: ""; }
+    .engagement-art-stage::after { position: absolute; z-index: 0; inset: 12% 4% 24%; background: radial-gradient(circle at 14% 34%, rgba(255,196,76,.32), transparent 22%), radial-gradient(circle at 86% 34%, rgba(255,196,76,.32), transparent 22%); pointer-events: none; animation: lampGlow 3.2s ease-in-out infinite; content: ""; }
     .engagement-lamps { position: absolute; z-index: 0; right: 0; bottom: 0; left: 0; display: block; width: 100%; height: auto; pointer-events: none; }
     .engagement-couple { position: relative; z-index: 1; display: block; width: min(70%, 270px); height: auto; margin: 0 auto; }
+    .engagement-page,
     .wedding-page { display: contents; }
     .married-page { display: none; height: auto; padding-bottom: 18px; }
     body.preview-both-pages .married-page,
@@ -237,7 +251,8 @@
     .events-kolam { position: absolute; z-index: -1; right: -72px; top: 24px; width: min(32%, 290px); opacity: .2; }
     .events > :not(.events-flower):not(.events-kolam) { position: relative; z-index: 1; }
     .event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: min(100%, 720px); margin: 30px auto 0; }
-    .event-card { position: relative; display: flex; flex-direction: column; justify-content: center; overflow: hidden; aspect-ratio: 1.75; padding: 30px 22px; border: 0; background: #f8f0df; box-shadow: none; }
+    .event-card { position: relative; display: flex; flex-direction: column; justify-content: center; overflow: hidden; aspect-ratio: 1.75; padding: 30px 22px; border: 0; background: #f8f0df; box-shadow: none; transition: transform .28s ease, box-shadow .28s ease; }
+    .event-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(83,48,25,.12); }
     .event-card::before { position: absolute; z-index: 0; inset: 0; background: url("../images/decor/event-card-frame.svg") center / 100% 100% no-repeat; content: ""; pointer-events: none; }
     .event-card::after { content: none; }
     .event-card > * { position: relative; z-index: 1; }
@@ -254,9 +269,11 @@
     .venue-name { max-width: 680px; margin: 16px auto 0; font-size: clamp(23px, 4.8vw, 34px); font-weight: 500; line-height: 1.6; }
     .venue-address { max-width: 600px; margin: 14px auto 0; color: var(--muted); font: 14px/2 var(--sans); }
     .venue-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-    .link-button { display: inline-block; padding: 12px 19px; border: 1px solid var(--ink); text-decoration: none; font: 600 13px/1.5 var(--sans); transition: background .2s, color .2s; }
+    .link-button { position: relative; overflow: hidden; display: inline-block; padding: 12px 19px; border: 1px solid var(--ink); text-decoration: none; font: 600 13px/1.5 var(--sans); transition: background .2s, color .2s, transform .2s; }
     .link-button.primary { background: var(--teal); border-color: var(--teal); color: var(--white); }
-    .link-button:hover { background: var(--maroon); border-color: var(--maroon); color: white; }
+    .link-button.primary::after { position: absolute; inset: 0; background: linear-gradient(110deg, transparent 25%, rgba(255,249,237,.3) 50%, transparent 75%); transform: translateX(-120%); transition: transform .55s ease; content: ""; pointer-events: none; }
+    .link-button.primary:hover::after, .link-button.primary:focus-visible::after { transform: translateX(120%); }
+    .link-button:hover { background: var(--maroon); border-color: var(--maroon); color: white; transform: translateY(-1px); }
     footer { padding: 24px 15px 32px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font: 13px/1.8 var(--sans); }
     body.lang-en .couple-names,
     body.lang-en .section-heading,
@@ -286,6 +303,17 @@
     body.lang-en .engagement-venue { font-weight: 700; }
     @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
     @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes lampGlow { 0%, 100% { opacity: .65; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
+    @keyframes thoranamSway { 0%, 100% { transform: rotate(-.6deg); } 50% { transform: rotate(.6deg); } }
+    @keyframes velDraw { to { stroke-dashoffset: 0; } }
+    @keyframes velHalo { 0%, 100% { filter: drop-shadow(0 0 6px rgba(227,167,47,.25)); } 50% { filter: drop-shadow(0 0 14px rgba(227,167,47,.52)); } }
+    .invitation-content { transition: opacity .26s ease, transform .26s ease; }
+    body.is-switching .invitation-content { opacity: .35; transform: translateY(4px); }
+    .reveal-section { opacity: 0; transform: translateY(22px); transition: opacity .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1); }
+    .reveal-section.is-visible { opacity: 1; transform: translateY(0); }
+    .events .event-card { opacity: 0; transform: translateY(18px); transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1), box-shadow .28s ease; }
+    .events.is-visible .event-card { opacity: 1; transform: translateY(0); }
+    .events.is-visible .event-card:nth-child(2) { transition-delay: .14s; }
     @media (min-width: 561px) and (max-width: 760px) {
       .hero { min-height: max(600px, min(820px, calc(100svh - 78px))); }
       .invitation-column { top: auto; bottom: 18%; height: 57%; }
@@ -378,17 +406,6 @@ body:not(.lang-en) .couple-names .legacy-tamil { font-family: var(--font-title);
 body:not(.lang-en) .eyebrow, body:not(.lang-en) .section-kicker, body:not(.lang-en) .hero-date { letter-spacing: 0; }
 
 /* Shared type hierarchy for the engagement, wedding, and married views. */
-:root {
-  --type-display: clamp(28px, 5.5vw, 42px);
-  --type-names: clamp(38px, 7vw, 58px);
-  --type-copy: 15px;
-  --type-meta: 15px;
-}
-body.lang-en {
-  --font-content: Georgia, 'Times New Roman', serif;
-  --font-message: Georgia, 'Times New Roman', serif;
-  --font-title: 'Black Chancery', Baskerville, 'Palatino Linotype', Georgia, serif;
-}
 .hero h1,
 .engagement-section .section-heading,
 .countdown-section h2,
@@ -465,8 +482,8 @@ body:not(.lang-en) .married-title .legacy-tamil { font-family: var(--font-title)
 
     .desktop-qr-gate { display: none; }
     @media (min-width: 761px) {
-      .page-shell { display: none; }
-      .desktop-qr-gate { min-height: 100svh; display: grid; place-items: center; padding: 32px; }
+      body:not(.force-desktop-preview) .page-shell { display: none; }
+      body:not(.force-desktop-preview) .desktop-qr-gate { min-height: 100svh; display: grid; place-items: center; padding: 32px; }
       .desktop-qr-card { width: min(100%, 510px); padding: 36px 42px 32px; border: 1px solid rgba(217,181,107,.8); outline: 5px double rgba(217,181,107,.55); outline-offset: -10px; background: var(--paper); box-shadow: 0 20px 70px rgba(55,30,20,.32); text-align: center; }
       .qr-kicker { margin: 0; color: var(--teal); font: 600 13px/1.8 var(--sans); }
       .desktop-qr-card h1 { margin: 10px 0 0; font: 500 30px/1.45 var(--font-content); }
@@ -474,5 +491,8 @@ body:not(.lang-en) .married-title .legacy-tamil { font-family: var(--font-title)
       .qr-link { display: block; width: min(100%, 270px); margin: 0 auto; padding: 10px; border: 1px solid var(--line); background: white; }
       .qr-link img { display: block; width: 100%; height: auto; }
       .qr-url { display: inline-block; margin-top: 17px; color: var(--teal); font: 600 14px/1.6 Arial, sans-serif; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .qr-actions { margin-top: 14px; }
+      .qr-preview-btn { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; font: 600 12px/1.4 Arial, sans-serif; transition: background .2s, color .2s, border-color .2s; }
+      .qr-preview-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
       .qr-note { margin: 10px 0 0; color: var(--muted); font: 13px/1.6 Arial, sans-serif; }
     }

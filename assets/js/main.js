@@ -12,7 +12,9 @@
           engagementDateLabel: 'தேதி', engagementDate: '20 ஜனவரி 2027',
           engagementTimeLabel: 'நேரம்', engagementTime: 'காலை 10:00 – 12:00',
           engagementVenueLabel: 'மண்டபம்', engagementVenue: 'ஸ்ரீ ரங்கநாயகி மஹால்',
+          engagementAddress: 'எண் 5, தேங்காய்த்திட்டு மெயின் ரோடு, வசந்த நகர், மரப்பாலம், தேங்காய்த்திட்டு, புதுச்சேரி – 605004.',
           engagementLocation: 'கூகுள் வரைபடத்தில் பார்க்க',
+          calendarButton: 'நாட்காட்டியில் சேர்க்க',
           marriedKicker: 'என்றென்றும் இணைந்து', marriedTitle: 'நம் இல்லறப் பயணம்',
           marriedIntro: 'கை கோர்த்த நாளிலிருந்து, ஒவ்வொரு நொடியும் இன்னொரு இனிய நினைவு.',
           marriedYears: 'ஆண்டுகள்', marriedMonths: 'மாதங்கள்', marriedDays: 'நாட்கள்',
@@ -51,7 +53,9 @@
           engagementDateLabel: 'Date', engagementDate: '20 January 2027',
           engagementTimeLabel: 'Time', engagementTime: '10:00 AM – 12:00 PM',
           engagementVenueLabel: 'Venue', engagementVenue: 'Sri Ranganayagi Mahal',
+          engagementAddress: 'No. 5, Thengaithittu Main Rd, Vasantha Nagar, Marapallam, Thengaithittu, Puducherry – 605004.',
           engagementLocation: 'View on Google Maps',
+          calendarButton: 'Add to Calendar',
           marriedKicker: 'Together, always', marriedTitle: 'Our life together',
           marriedIntro: 'Since we joined hands, every moment has become another treasured memory.',
           marriedYears: 'Years', marriedMonths: 'Months', marriedDays: 'Days',
@@ -89,27 +93,31 @@
       const languageButtons = document.querySelectorAll('[data-language]');
       const baminiTargets = new Set([
         document.getElementById('page-title'),
-        ...document.querySelectorAll('.couple-names [data-i18n], .engagement-names [data-i18n], .hero-copy, .hero-date, .eyebrow, .section-kicker, .engagement-welcome, .engagement-detail-label, .married-intro, .married-title, .married-quotes blockquote, .married-gallery figcaption, .countdown-note, .countdown-section h2, .time-label, .engagement-section .section-heading, .engagement-date, .engagement-time, .engagement-venue, .events .section-heading, .venue .section-heading, .event-card h3, .event-number, .event-date, .event-time, .venue-name, .venue-address, footer')
+        ...document.querySelectorAll('.couple-names [data-i18n], .engagement-names [data-i18n], .hero-copy, .hero-date, .eyebrow, .section-kicker, .engagement-welcome, .engagement-detail-label, .married-intro, .married-title, .married-quotes blockquote, .married-gallery figcaption, .countdown-note, .countdown-section h2, .time-label, .engagement-section .section-heading, .engagement-date, .engagement-time, .engagement-venue, .engagement-address, .events .section-heading, .venue .section-heading, .event-card h3, .event-number, .event-date, .event-time, .venue-name, .venue-address, footer')
       ]);
       baminiTargets.delete(null);
 
-      const tamilScalableText = document.querySelectorAll('[data-i18n], [data-language], .time-value, .names-join');
-      function scaleTamilText() {
-        tamilScalableText.forEach((element) => element.style.removeProperty('font-size'));
-        if (currentLanguage !== 'ta') return;
-        tamilScalableText.forEach((element) => {
-          const baseSize = Number.parseFloat(window.getComputedStyle(element).fontSize);
-          if (Number.isFinite(baseSize)) element.style.fontSize = `${baseSize * 1.2}px`;
+      const desktopPreviewBtn = document.getElementById('desktop-preview-btn');
+      if (desktopPreviewBtn) {
+        desktopPreviewBtn.addEventListener('click', () => {
+          document.body.classList.add('force-desktop-preview');
         });
       }
-      let tamilScaleFrame = 0;
-      window.addEventListener('resize', () => {
-        if (currentLanguage !== 'ta' || tamilScaleFrame) return;
-        tamilScaleFrame = window.requestAnimationFrame(() => {
-          tamilScaleFrame = 0;
-          scaleTamilText();
+
+      const revealTargets = document.querySelectorAll('.countdown-section, .events, .venue');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.06 });
+        revealTargets.forEach((el) => {
+          el.classList.add('reveal-section');
+          observer.observe(el);
         });
-      });
+      }
 
       const weddingTime = new Date('2027-03-18T09:00:00+05:30').getTime();
       const engagementPageEnd = new Date('2027-01-21T00:00:00+05:30').getTime();
@@ -196,7 +204,6 @@
         document.body.classList.toggle('lang-en', language === 'en');
         setPageMode();
         renderTexts();
-        scaleTamilText();
         languageButtons.forEach((button) => {
           button.setAttribute('aria-pressed', String(button.dataset.language === language));
         });
@@ -206,7 +213,15 @@
           language === 'ta' ? 'திருமணமாகி ஆன காலம்' : 'Time married');
         try { localStorage.setItem('wedding-language', language); } catch (_) {}
       }
-      languageButtons.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.language)));
+      languageButtons.forEach((button) => button.addEventListener('click', () => {
+        const nextLang = button.dataset.language;
+        if (nextLang === currentLanguage) return;
+        document.body.classList.add('is-switching');
+        window.setTimeout(() => {
+          setLanguage(nextLang);
+          window.requestAnimationFrame(() => document.body.classList.remove('is-switching'));
+        }, 150);
+      }));
 
       let initialLanguage = 'ta';
       try {
