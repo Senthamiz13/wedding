@@ -10,14 +10,20 @@
           engagementTimeLabel: 'நேரம்', engagementTime: 'காலை 10:00 – மதியம் 12:00',
           engagementVenueLabel: 'மண்டபம்', engagementVenue: 'ஸ்ரீ ரங்கநாயகி மஹால்',
           engagementLocation: 'கூகுள் வரைபடத்தில் பார்க்க',
+          marriedKicker: 'என்றென்றும் இணைந்து', marriedTitle: 'நம் இல்லறப் பயணம்',
+          marriedIntro: 'கை கோர்த்த நாளிலிருந்து, ஒவ்வொரு நொடியும் இன்னொரு இனிய நினைவு.',
+          marriedYears: 'ஆண்டுகள்', marriedMonths: 'மாதங்கள்', marriedDays: 'நாட்கள்',
+          marriedHours: 'மணி', marriedMinutes: 'நிமிடங்கள்', marriedSeconds: 'விநாடிகள்',
+          marriedQuoteOne: '“உன்னுடன் பகிரும் ஒவ்வொரு நாளும், நம் கதையின் அழகான புதிய அத்தியாயம்.”',
+          marriedQuoteTwo: '“மீண்டும் மீண்டும் ஒருவருக்கொருவர் வீடாக இருப்பதே காதல்.”',
           bigDay: 'இனிய நாள் நெருங்குகிறது', countTitle: 'இனிதே தொடங்கும் இல்லறப் பயணம்',
-          countNote: 'திருமண நாள் · 18 மார்ச் 2027 · காலை 9:00 மணி (IST)',
+          countNote: 'திருமண நாள் · 18 மார்ச் 2027 · காலை 7:30 – 9:00 மணி (IST)',
           days: 'நாட்கள்', hours: 'மணி', minutes: 'நிமிடங்கள்', seconds: 'விநாடிகள்',
           countMessage: 'ஒவ்வொரு நொடியும் அந்த இனிய தருணத்தை நெருங்கச் செய்கிறது.',
           saveDate: 'நாளைக் குறித்து வைத்துக்கொள்ளுங்கள்', eventsTitle: 'இரண்டு நாட்கள் இனிய கொண்டாட்டம்',
           dayOne: 'முதல் நாள்', reception: 'வரவேற்பு', receptionDate: 'புதன்கிழமை, 17 மார்ச் 2027',
           receptionTime: 'மாலை 7:00 – 9:00 மணி', dayTwo: 'இரண்டாம் நாள்', marriage: 'திருமணம்',
-          marriageDate: 'வியாழக்கிழமை, 18 மார்ச் 2027', marriageTime: 'காலை 9:00 மணி',
+          marriageDate: 'வியாழக்கிழமை, 18 மார்ச் 2027', marriageTime: 'காலை 7:30 – 9:00 மணி',
           venueKicker: 'நிகழ்விடம்', venueTitle: 'உங்கள் வருகையை ஆவலுடன் எதிர்நோக்குகிறோம்',
           venueName: 'ஸ்ரீ ராஜ ராஜேஸ்வரி திருமண மண்டபம்',
           venueAddress: 'எண் 144, 100 அடி கிழக்கு கடற்கரைச் சாலை (ECR), பாக்கமுடையன்பேட்டை, லாஸ்பேட்டை, புதுச்சேரி – 605008.',
@@ -40,14 +46,20 @@
           engagementTimeLabel: 'Time', engagementTime: '10:00 AM – 12:00 PM',
           engagementVenueLabel: 'Venue', engagementVenue: 'Sri Ranganayagi Mahal',
           engagementLocation: 'View on Google Maps',
+          marriedKicker: 'Together, always', marriedTitle: 'Our life together',
+          marriedIntro: 'Since we joined hands, every moment has become another treasured memory.',
+          marriedYears: 'Years', marriedMonths: 'Months', marriedDays: 'Days',
+          marriedHours: 'Hours', marriedMinutes: 'Minutes', marriedSeconds: 'Seconds',
+          marriedQuoteOne: '“Every day beside you becomes another favorite chapter of our story.”',
+          marriedQuoteTwo: '“Love is finding home in each other, again and again.”',
           bigDay: 'The special day is getting closer', countTitle: 'Counting down to forever',
-          countNote: 'Wedding day · 18 March 2027 · 9:00 AM (IST)',
+          countNote: 'Wedding day · 18 March 2027 · 7:30–9:00 AM (IST)',
           days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds',
           countMessage: 'Every moment brings us closer to the celebration.',
           saveDate: 'Please save the dates', eventsTitle: 'Two days of celebration',
           dayOne: 'Day one', reception: 'Reception', receptionDate: 'Wednesday, 17 March 2027',
           receptionTime: '7:00 PM – 9:00 PM', dayTwo: 'Day two', marriage: 'Wedding ceremony',
-          marriageDate: 'Thursday, 18 March 2027', marriageTime: '9:00 AM',
+          marriageDate: 'Thursday, 18 March 2027', marriageTime: '7:30–9:00 AM',
           venueKicker: 'The venue', venueTitle: 'We look forward to celebrating with you',
           venueName: 'Shree Raja Rajeswari Thirumana Mandabam',
           venueAddress: 'No. 144, 100 Feet East Coast Road (ECR), Pakkamudayanpet, Lawspet, Puducherry – 605008, India.',
@@ -65,49 +77,49 @@
       const languageButtons = document.querySelectorAll('[data-language]');
       const baminiTargets = new Set([
         document.getElementById('page-title'),
-        ...document.querySelectorAll('.couple-names [data-i18n], .engagement-names [data-i18n], .hero-copy, .engagement-welcome, .countdown-note, .countdown-section h2, .engagement-section .section-heading, .engagement-date, .engagement-time, .engagement-venue, .events .section-heading, .venue .section-heading, .event-card h3, .event-date, .event-time, .venue-name, .venue-address, footer')
+        ...document.querySelectorAll('.couple-names [data-i18n], .engagement-names [data-i18n], .hero-copy, .hero-date, .eyebrow, .section-kicker, .engagement-welcome, .engagement-detail-label, .married-intro, .married-title, .married-quotes blockquote, .married-gallery figcaption, .countdown-note, .countdown-section h2, .time-label, .engagement-section .section-heading, .engagement-date, .engagement-time, .engagement-venue, .events .section-heading, .venue .section-heading, .event-card h3, .event-number, .event-date, .event-time, .venue-name, .venue-address, footer')
       ]);
       baminiTargets.delete(null);
 
       const weddingTime = new Date('2027-03-18T09:00:00+05:30').getTime();
       const engagementPageEnd = new Date('2027-01-21T00:00:00+05:30').getTime();
-      const PREVIEW_BOTH_PAGES = false; // Set true during development to show both invitations.
+      const marriedPageStart = new Date('2027-03-19T00:00:00+05:30').getTime();
+      const PREVIEW_BOTH_PAGES = false; // Set true during development to preview all three page states together.
       let currentLanguage = 'ta';
       let baminiReady = false;   // stays false until both Bamini fonts have really loaded
       let finishedShown = Date.now() >= weddingTime;
       let pageMode = 'wedding';
 
       function setPageMode() {
+        document.body.classList.remove('engagement-page-active', 'wedding-page-active', 'married-page-active', 'preview-both-pages');
         if (PREVIEW_BOTH_PAGES) {
           pageMode = 'both';
-          document.body.classList.remove('engagement-page-active', 'wedding-page-active');
+          document.body.classList.add('preview-both-pages');
         } else if (Date.now() < engagementPageEnd) {
           pageMode = 'engagement';
           document.body.classList.add('engagement-page-active');
-          document.body.classList.remove('wedding-page-active');
-        } else {
+        } else if (Date.now() < marriedPageStart) {
           pageMode = 'wedding';
           document.body.classList.add('wedding-page-active');
-          document.body.classList.remove('engagement-page-active');
+        } else {
+          pageMode = 'married';
+          document.body.classList.add('married-page-active');
         }
-        const titles = {
-          ta: {
-            engagement: 'செந்தமிழன் & மோனிகா | நிச்சயதார்த்தம்',
-            wedding: 'செந்தமிழன் & மோனிகா | திருமணம்',
-            both: 'செந்தமிழன் & மோனிகா | அழைப்பிதழ்'
-          },
-          en: {
-            engagement: 'Senthamizhan & Monika | Engagement',
-            wedding: 'Senthamizhan & Monika | Wedding',
-            both: 'Senthamizhan & Monika | Invitation'
-          }
-        };
-        document.title = titles[currentLanguage][pageMode];
+        document.title = currentLanguage === 'ta' ? 'செந்தமிழன் & மோனிகா' : 'Senthamizhan & Monika';
       }
       setPageMode();
-      if (!PREVIEW_BOTH_PAGES && Date.now() < engagementPageEnd) {
-        window.setTimeout(setPageMode, engagementPageEnd - Date.now());
+      function scheduleNextPageModeChange() {
+        if (PREVIEW_BOTH_PAGES) return;
+        const now = Date.now();
+        const nextChange = now < engagementPageEnd ? engagementPageEnd : now < marriedPageStart ? marriedPageStart : null;
+        if (nextChange !== null) {
+          window.setTimeout(() => {
+            setPageMode();
+            scheduleNextPageModeChange();
+          }, nextChange - now);
+        }
       }
+      scheduleNextPageModeChange();
 
       // Bamini maps Latin letters to Tamil glyphs, so Latin words (IST, ECR) are kept out of it.
       // Screen readers get the real Unicode text; the Bamini text is visual only (aria-hidden).
@@ -158,6 +170,8 @@
         });
         document.getElementById('countdown').setAttribute('aria-label',
           language === 'ta' ? 'திருமணத்திற்கான மீதமுள்ள நேரம்' : 'Time remaining until the wedding');
+        document.getElementById('married-counter').setAttribute('aria-label',
+          language === 'ta' ? 'திருமணமாகி ஆன காலம்' : 'Time married');
         try { localStorage.setItem('wedding-language', language); } catch (_) {}
       }
       languageButtons.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.language)));
@@ -188,6 +202,47 @@
         days: document.getElementById('days'), hours: document.getElementById('hours'),
         minutes: document.getElementById('minutes'), seconds: document.getElementById('seconds')
       };
+      const marriedFields = {
+        years: document.getElementById('married-years'), months: document.getElementById('married-months'),
+        days: document.getElementById('married-days'), hours: document.getElementById('married-hours'),
+        minutes: document.getElementById('married-minutes'), seconds: document.getElementById('married-seconds')
+      };
+      function addUtcYears(date, years) {
+        return new Date(Date.UTC(date.getUTCFullYear() + years, date.getUTCMonth(), date.getUTCDate(), date.getUTCHours(), date.getUTCMinutes(), date.getUTCSeconds()));
+      }
+      function addUtcMonths(date, months) {
+        return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + months, date.getUTCDate(), date.getUTCHours(), date.getUTCMinutes(), date.getUTCSeconds()));
+      }
+      function updateMarriedCounter() {
+        const now = new Date();
+        const start = new Date(weddingTime);
+        let years = 0;
+        let months = 0;
+        let cursor = start;
+        if (now >= start) {
+          while (addUtcYears(cursor, 1) <= now) {
+            cursor = addUtcYears(cursor, 1);
+            years += 1;
+          }
+          while (months < 11 && addUtcMonths(cursor, 1) <= now) {
+            cursor = addUtcMonths(cursor, 1);
+            months += 1;
+          }
+        }
+        let remaining = Math.max(0, Math.floor((now.getTime() - cursor.getTime()) / 1000));
+        const days = Math.floor(remaining / 86400);
+        remaining %= 86400;
+        const hours = Math.floor(remaining / 3600);
+        remaining %= 3600;
+        const minutes = Math.floor(remaining / 60);
+        const seconds = remaining % 60;
+        marriedFields.years.textContent = String(years);
+        marriedFields.months.textContent = String(months);
+        marriedFields.days.textContent = String(days);
+        marriedFields.hours.textContent = String(hours).padStart(2, '0');
+        marriedFields.minutes.textContent = String(minutes).padStart(2, '0');
+        marriedFields.seconds.textContent = String(seconds).padStart(2, '0');
+      }
       function updateCountdown() {
         const remaining = weddingTime - Date.now();
         if (remaining <= 0) {
@@ -202,5 +257,9 @@
         fields.seconds.textContent = String(totalSeconds % 60).padStart(2, '0');
       }
       updateCountdown();
-      window.setInterval(updateCountdown, 1000);
+      updateMarriedCounter();
+      window.setInterval(() => {
+        updateCountdown();
+        updateMarriedCounter();
+      }, 1000);
     })();

@@ -14,6 +14,38 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Ephesis';
+  src: url('../fonts/english/Ephesis-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tangerine';
+  src: url('../fonts/english/Tangerine-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tangerine';
+  src: url('../fonts/english/Tangerine-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Black Chancery';
+  src: url('../fonts/english/blackchancery.regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
       color-scheme: light;
       --paper: #fff9ed;
@@ -36,7 +68,7 @@
     body.lang-en {
       --font-content: Georgia, 'Times New Roman', serif;
       --font-message: Georgia, 'Times New Roman', serif;
-      --font-title: Baskerville, 'Palatino Linotype', 'Book Antiqua', Georgia, 'Times New Roman', serif;
+      --font-title: 'Tangerine', 'Palatino Linotype', Georgia, serif;
       --sans: Arial, Helvetica, sans-serif;
     }
     * { box-sizing: border-box; }
@@ -158,8 +190,35 @@
     .engagement-lamps { position: absolute; z-index: 0; right: 0; bottom: 0; left: 0; display: block; width: 100%; height: auto; pointer-events: none; }
     .engagement-couple { position: relative; z-index: 1; display: block; width: min(70%, 270px); height: auto; margin: 0 auto; }
     .wedding-page { display: contents; }
+    .married-page { display: none; height: auto; padding-bottom: 18px; }
+    body.preview-both-pages .married-page,
+    body.married-page-active .married-page { display: flex; }
     body.engagement-page-active .wedding-page,
-    body.wedding-page-active .engagement-page { display: none; }
+    body.engagement-page-active .married-page,
+    body.wedding-page-active .engagement-page,
+    body.wedding-page-active .married-page,
+    body.married-page-active .engagement-page,
+    body.married-page-active .wedding-page { display: none; }
+    .married-content { width: min(calc(100% - 32px), 640px); max-width: 640px; margin-top: clamp(92px, 12vh, 116px); padding: 12px 12px 0; }
+    .married-copy-panel { width: min(80%, 448px); margin: 0 auto; padding: 0 16px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+    .married-page .married-title { margin: 6px 0 0; font-size: clamp(32px, 6.4vw, 54px); font-weight: 500; line-height: 1.2; }
+    .married-page .couple-names { margin-top: 5px; font-size: clamp(32px, 6.2vw, 52px); }
+    .married-intro { margin: 8px auto 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .married-counter { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; width: min(100%, 620px); margin: 8px auto 0; }
+    .married-counter .time-unit { padding: 5px 2px 4px; }
+    .married-counter .time-value { font-size: clamp(18px, 2.8vw, 30px); }
+    .married-counter .time-label { margin-top: 2px; font-size: 9px; }
+    .married-quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; width: min(100%, 620px); margin: 18px auto 0; }
+    .married-quotes blockquote { margin: 0; padding: 7px 9px; border: 1px solid rgba(217,181,107,.28); border-radius: 3px; background: rgba(255,249,237,.68); box-shadow: 0 2px 8px rgba(83,48,25,.055); color: var(--ink); font: 14px/1.7 var(--font-message); text-shadow: 0 1px 2px rgba(89,37,43,.16); }
+    body.lang-en .married-quotes blockquote { font-family: 'Ephesis', cursive; }
+    .married-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: min(100%, 500px); margin: 18px auto 0; }
+    .married-gallery figure { min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; }
+    .married-gallery img { display: block; width: 100%; height: clamp(170px, 31vw, 240px); object-fit: contain; background: transparent; }
+    .married-gallery figcaption { padding: 7px 4px 3px; color: var(--ink); font-size: 13px; }
+    body.lang-en .married-page .married-title,
+    body.lang-en .married-page .couple-names { font-family: var(--font-title); }
+    body.lang-en .married-intro { font-family: var(--font-message); }
+    body:not(.lang-en) .married-title .legacy-tamil { font-family: var(--font-title); }
     .countdown-section { position: relative; isolation: isolate; overflow: hidden; padding: 42px 20px 0; text-align: center; border-block: 1px solid rgba(177,138,50,.22); background-image: radial-gradient(circle at 10px 10px, rgba(177,138,50,.18) 1px, transparent 1.5px); background-size: 20px 20px; }
     .countdown-section > :not(.section-instruments) { position: relative; z-index: 1; }
     .countdown-section::before { position: absolute; inset: 0; background: rgba(248,245,236,.91); content: ""; }
@@ -208,7 +267,23 @@
     body.lang-en .countdown-note,
     body.lang-en .event-date,
     body.lang-en .event-time,
-    body.lang-en .venue-address { font-family: var(--font-message); }
+    body.lang-en .engagement-date,
+    body.lang-en .engagement-time,
+    body.lang-en .engagement-venue { font-family: var(--font-title); }
+    body.lang-en .hero h1,
+    body.lang-en .couple-names,
+    body.lang-en .engagement-names,
+    body.lang-en .section-heading,
+    body.lang-en .countdown-section h2,
+    body.lang-en .event-card h3,
+    body.lang-en .venue-name,
+    body.lang-en .hero-date,
+    body.lang-en .countdown-note,
+    body.lang-en .event-date,
+    body.lang-en .event-time,
+    body.lang-en .engagement-date,
+    body.lang-en .engagement-time,
+    body.lang-en .engagement-venue { font-weight: 700; }
     @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
     @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
     @media (min-width: 561px) and (max-width: 760px) {
@@ -254,6 +329,18 @@
       .engagement-date { font-size: 20px; }
       .engagement-time, .engagement-venue { font-size: 14px; }
       .engagement-location { margin-top: 8px; padding: 9px 14px; }
+      .married-content { width: calc(100% - 22px); margin-top: clamp(82px, 11vh, 104px); padding: 10px 6px 0; }
+      .married-copy-panel { width: 80%; padding: 0 10px; }
+      .married-counter { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; margin-top: 7px; }
+      .married-counter .time-unit { min-width: 0; padding: 5px 1px 4px; }
+      .married-counter .time-value { font-size: clamp(16px, 4.5vw, 22px); }
+      .married-counter .time-label { margin-top: 2px; font-size: 7px; line-height: 1.2; white-space: nowrap; }
+      .married-quotes { grid-template-columns: 1fr; gap: 3px; margin-top: 12px; }
+      .married-quotes blockquote { padding: 5px 7px; font-size: 13px; line-height: 1.55; }
+      .married-gallery { gap: 7px; margin-top: 12px; }
+      .married-gallery figure { padding: 0; }
+      .married-gallery img { height: clamp(145px, 46vw, 185px); }
+      .married-gallery figcaption { font-size: 11px; }
       .countdown { gap: 7px; }
       .time-unit { padding: 17px 3px 14px; }
       .time-label { font-size: 11px; }
@@ -289,6 +376,89 @@ body:not(.lang-en) .legacy-tamil { font-family: var(--font-message); }
 body:not(.lang-en) .hero h1 .legacy-tamil,
 body:not(.lang-en) .couple-names .legacy-tamil { font-family: var(--font-title); }
 body:not(.lang-en) .eyebrow, body:not(.lang-en) .section-kicker, body:not(.lang-en) .hero-date { letter-spacing: 0; }
+
+/* Shared type hierarchy for the engagement, wedding, and married views. */
+:root {
+  --type-display: clamp(28px, 5.5vw, 42px);
+  --type-names: clamp(38px, 7vw, 58px);
+  --type-copy: 15px;
+  --type-meta: 15px;
+}
+body.lang-en {
+  --font-content: Georgia, 'Times New Roman', serif;
+  --font-message: Georgia, 'Times New Roman', serif;
+  --font-title: 'Black Chancery', Baskerville, 'Palatino Linotype', Georgia, serif;
+}
+.hero h1,
+.engagement-section .section-heading,
+.countdown-section h2,
+.events .section-heading,
+.venue .section-heading,
+.married-page .married-title {
+  font-size: var(--type-display);
+  line-height: 1.3;
+}
+.couple-names,
+.engagement-names,
+.married-page .couple-names { font-size: var(--type-names); line-height: 1.2; }
+.hero-copy,
+.engagement-welcome,
+.married-intro,
+.countdown-note { font-size: var(--type-copy); line-height: 1.6; }
+.hero-date,
+.engagement-date,
+.countdown-note,
+.event-date,
+.event-time,
+.engagement-time,
+.engagement-venue {
+  font-family: var(--font-content);
+  font-size: var(--type-meta);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+.hero-date,
+.engagement-date { font-family: var(--font-content); font-size: var(--type-meta); font-weight: 400; line-height: 1.6; }
+.countdown .time-value,
+.married-counter .time-value,
+.countdown .time-label,
+.married-counter .time-label { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.married-counter .time-value { font-size: clamp(30px, 6vw, 50px); }
+.married-counter .time-label { font-size: 12px; }
+body.lang-en .hero h1,
+body.lang-en .engagement-section .section-heading ,
+body.lang-en .countdown-section h2,
+body.lang-en .events .section-heading,
+body.lang-en .venue .section-heading,
+body.lang-en .married-title { font-family: var(--font-title); font-size: var(--type-display); font-weight: 400; line-height: 1.3; letter-spacing: 0; }
+body.lang-en .couple-names,
+body.lang-en .engagement-names,
+body.lang-en .married-page .couple-names { font-family: 'Tangerine', cursive; font-size: var(--type-names); font-weight: 700; line-height: 1.2; }
+body.lang-en .hero-copy,
+body.lang-en .engagement-welcome,
+body.lang-en .married-intro,
+body.lang-en .countdown-note { font-family: var(--font-content); font-size: var(--type-copy); line-height: 1.6; }
+body.lang-en .hero-date,
+body.lang-en .event-date,
+body.lang-en .event-time,
+body.lang-en .engagement-date,
+body.lang-en .engagement-time,
+body.lang-en .engagement-venue { font-family: var(--font-content); font-size: var(--type-meta); font-weight: 400; line-height: 1.6; }
+body.lang-en .married-quotes blockquote { font-family: 'Ephesis', cursive; font-size: clamp(19px, 2.5vw, 23px); line-height: 1.35; }
+body:not(.lang-en) .hero h1 .legacy-tamil,
+body:not(.lang-en) .engagement-section .section-heading .legacy-tamil,
+body:not(.lang-en) .engagement-names .legacy-tamil,
+body:not(.lang-en) .countdown-section h2 .legacy-tamil,
+body:not(.lang-en) .events .section-heading .legacy-tamil,
+body:not(.lang-en) .event-card h3 .legacy-tamil,
+body:not(.lang-en) .venue .section-heading .legacy-tamil,
+body:not(.lang-en) .venue-name .legacy-tamil,
+body:not(.lang-en) .married-title .legacy-tamil { font-family: var(--font-title); }
+@media (max-width: 560px) {
+  .married-counter .time-label { font-size: 11px; }
+}
+
     .desktop-qr-gate { display: none; }
     @media (min-width: 761px) {
       .page-shell { display: none; }
